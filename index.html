@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Two Images Hover Effect</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 50px;
+      background: linear-gradient(to right, #ff00cc, #3333ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+    h1.active {
+        background: linear-gradient(to left ,#ff00cc,#3333ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      display: flex;
+      gap: 40px;
+    }
+
+    .image-box {
+      width: 250px;
+      height: 200px;
+      background-size: contain;
+      background-position: center;
+      border-radius: 16px;
+      transition: all 0.4s ease-in-out;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      animation : fadein 0.5s ease-in-out;
+    }
+
+    .image-box:hover {
+      box-shadow: 0 0 20px rgba(255, 0, 200, 0.6), 0 0 40px rgba(51, 51, 255, 0.4);
+      transform: scale(1.03);
+    }
+
+    .img1 {
+      background-image: url("t2.jpg");
+    }
+    .img1:hover {
+      background-image: url("h1.jpg");
+    }
+
+    .img2 {
+      background-image: url("w1.jpg");
+    }
+    .img2:hover {
+      background-image: url("w2.jpg");
+    }
+  </style>
+</head>
+<body>
+  <h1>Image Hover Effects</h1>
+  <div class="container">
+    <div class="image-box img1"></div>
+    <div class="image-box img2"></div>
+  </div>
+</body>
+</html>
